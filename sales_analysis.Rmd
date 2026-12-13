@@ -1,4 +1,8 @@
 
+## AI Assistance Declaration
+
+I used ChatGPT (GPT-6) for project planning, Markdown formatting suggestions, and R Markdown drafting. I reviewed the suggested content and am responsible for checking the code, calculations, and final report.
+
 ---
 title: "Sales Analysis Report"
 author: "Parakaram Zala"
