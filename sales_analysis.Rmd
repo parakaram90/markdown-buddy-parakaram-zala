@@ -1,0 +1,97 @@
+
+---
+title: "Sales Analysis Report"
+author: "Parakaram Zala"
+date: "December 2026"
+output: html_document
+---
+
+# 1. Introduction
+
+This report documents a basic sales analysis using R. A synthetic sales dataset is used to demonstrate data creation, calculations, aggregation, and reporting.
+
+# 2. Project Objective
+
+The objectives are to:
+
+- Create a sample sales dataset.
+- Calculate total sales for each transaction.
+- Summarize sales by region.
+- Summarize sales by product.
+- Calculate overall sales.
+
+# 3. Load and Create the Dataset
+
+The dataset is created directly in R, so no external data file is required.
+
+```{r create-data}
+sales_data <- data.frame(
+  Region = c("East", "West", "East", "North", "West", "North"),
+  Product = c("Laptop", "Tablet", "Phone", "Laptop", "Phone", "Tablet"),
+  Units_Sold = c(10, 15, 12, 8, 20, 14),
+  Unit_Price = c(900, 300, 600, 900, 600, 300)
+)
+
+sales_data$Total_Sales <- sales_data$Units_Sold *
+  sales_data$Unit_Price
+
+knitr::kable(sales_data)
+```
+
+# 4. Sales by Region
+
+The following code calculates the total sales for each region.
+
+```{r region-analysis}
+sales_by_region <- aggregate(
+  Total_Sales ~ Region,
+  data = sales_data,
+  FUN = sum
+)
+
+knitr::kable(sales_by_region)
+```
+
+# 5. Sales by Product
+
+This section summarizes total sales for each product.
+
+```{r product-analysis}
+sales_by_product <- aggregate(
+  Total_Sales ~ Product,
+  data = sales_data,
+  FUN = sum
+)
+
+knitr::kable(sales_by_product)
+```
+
+# 6. Overall Sales
+
+The overall sales value is calculated by adding all transaction sales.
+
+```{r overall-sales}
+overall_sales <- sum(sales_data$Total_Sales)
+
+overall_sales
+```
+
+# 7. Results and Interpretation
+
+The dataset contains six sample transactions.
+
+The calculated overall sales are $44,100.
+
+The West region has the highest regional sales at $16,500, followed closely by East at $16,200. North has $11,400.
+
+Phone sales are $19,200, Laptop sales are $16,200, and Tablet sales are $8,700.
+
+These results describe only the synthetic dataset used for this educational example. They should not be interpreted as real business sales.
+
+# 8. Conclusion
+
+This project demonstrates how R can be used to create a dataset, calculate sales values, group information, and summarize results. R Markdown provides a way to combine code, explanations, and output in one report.
+
+# 9. Verification
+
+The report should be knitted in RStudio to HTML. The student should confirm that all code chunks run successfully and that the displayed results match the calculations before submission.
