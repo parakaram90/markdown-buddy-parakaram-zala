@@ -1,4 +1,10 @@
-
+# AI Assistance Declaration:
+# I used ChatGPT (GPT-6) on December 13, 2026,
+# for project planning, documentation suggestions, and code drafting.
+# Prompts used included requests for an R sales analysis example,
+# README structure, and R Markdown documentation.
+# I will independently verify the code and calculations.
+# I am responsible for the accuracy and originality of my final work.
 # BDA400 Assignment 1 - Markdown Buddy
 # Student: Parakaram Zala
 # Purpose: Demonstrate a basic sales analysis workflow.
