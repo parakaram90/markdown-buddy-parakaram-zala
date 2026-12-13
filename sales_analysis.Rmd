@@ -1,8 +1,4 @@
 
-## AI Assistance Declaration
-
-I used ChatGPT (GPT-6) for project planning, Markdown formatting suggestions, and R Markdown drafting. I reviewed the suggested content and am responsible for checking the code, calculations, and final report.
-
 ---
 title: "Sales Analysis Report"
 author: "Parakaram Zala"
@@ -10,11 +6,17 @@ date: "December 2026"
 output: html_document
 ---
 
+## AI Assistance Declaration
+
+I used ChatGPT (GPT-6) for project planning, Markdown formatting suggestions, and R Markdown drafting. I reviewed the suggested content and am responsible for checking the code, calculations, and final report.
+
 # 1. Introduction
 
 This report documents a basic sales analysis using R. A synthetic sales dataset is used to demonstrate data creation, calculations, aggregation, and reporting.
 
-# 2. Project Objective
+# 2. Project Purpose and Objectives
+
+The purpose of this project is to demonstrate a basic sales analysis workflow using R.
 
 The objectives are to:
 
@@ -24,9 +26,20 @@ The objectives are to:
 - Summarize sales by product.
 - Calculate overall sales.
 
-# 3. Load and Create the Dataset
+# 3. Inputs
 
-The dataset is created directly in R, so no external data file is required.
+The project uses a synthetic dataset created directly in R. It contains six sample transactions and four input variables:
+
+- Region
+- Product
+- Units Sold
+- Unit Price
+
+No external data files are required.
+
+# 4. Create the Dataset
+
+The following code creates the dataset and calculates total sales for each transaction.
 
 ```{r create-data}
 sales_data <- data.frame(
@@ -42,9 +55,9 @@ sales_data$Total_Sales <- sales_data$Units_Sold *
 knitr::kable(sales_data)
 ```
 
-# 4. Sales by Region
+# 5. Sales by Region
 
-The following code calculates the total sales for each region.
+This section calculates total sales for each region.
 
 ```{r region-analysis}
 sales_by_region <- aggregate(
@@ -56,7 +69,7 @@ sales_by_region <- aggregate(
 knitr::kable(sales_by_region)
 ```
 
-# 5. Sales by Product
+# 6. Sales by Product
 
 This section summarizes total sales for each product.
 
@@ -70,7 +83,7 @@ sales_by_product <- aggregate(
 knitr::kable(sales_by_product)
 ```
 
-# 6. Overall Sales
+# 7. Overall Sales
 
 The overall sales value is calculated by adding all transaction sales.
 
@@ -80,22 +93,34 @@ overall_sales <- sum(sales_data$Total_Sales)
 overall_sales
 ```
 
-# 7. Results and Interpretation
+# 8. Outputs
+
+The R script produces the following outputs:
+
+- A sales dataset with six transactions.
+- Total sales summarized by region.
+- Total sales summarized by product.
+- Overall sales of $44,100.
+- An HTML report containing explanations, code, and results.
+
+# 9. Results and Interpretation
 
 The dataset contains six sample transactions.
 
 The calculated overall sales are $44,100.
 
-The West region has the highest regional sales at $16,500, followed closely by East at $16,200. North has $11,400.
+The West region has the highest regional sales at $16,500, followed by East at $16,200. North has $11,400.
 
 Phone sales are $19,200, Laptop sales are $16,200, and Tablet sales are $8,700.
 
 These results describe only the synthetic dataset used for this educational example. They should not be interpreted as real business sales.
 
-# 8. Conclusion
+# 10. Conclusion
 
-This project demonstrates how R can be used to create a dataset, calculate sales values, group information, and summarize results. R Markdown provides a way to combine code, explanations, and output in one report.
+This project demonstrates how R can be used to create a dataset, calculate sales values, group information, and summarize results. R Markdown combines code, explanations, and output in one report.
 
-# 9. Verification
+# 11. Verification
 
-The report should be knitted in RStudio to HTML. The student should confirm that all code chunks run successfully and that the displayed results match the calculations before submission.
+The R Markdown document should be compiled to HTML. All code chunks should run successfully, and the displayed results should match the calculations.
+
+The R script was tested, and the overall sales result was verified as $44,100.
